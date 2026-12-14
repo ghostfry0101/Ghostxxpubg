@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GHØST</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+  body{background:#000; color:white; min-height:100vh; overflow:hidden; display:flex; align-items:center; justify-content:center}
+  canvas{position:fixed; inset:0; z-index:1}
+  .box{
+    width:92%; max-width:420px; padding:35px 24px; text-align:center; position:relative; z-index:5;
+    background: linear-gradient(145deg, rgba(28,28,32,0.92), rgba(8,8,10,0.95));
+    border:1px solid #3a3a3e; border-radius:26px;
+    box-shadow: 0 0 40px rgba(180,0,255,0.45), 0 0 80px rgba(0,200,255,0.18), inset 0 1px 0 rgba(255,255,255,0.18);
+    backdrop-filter: blur(8px);
+  }
+  h1{font-size:56px; letter-spacing:5px; animation: parlam 2.2s infinite}
+  @keyframes parlam{0%,100%{text-shadow:0 0 12px #a100ff, 0 0 35px #00e5ff} 50%{text-shadow:0 0 28px #a100ff, 0 0 60px #00e5ff}}
+  h1 span{color:#b967ff}
+  .kucuk{color:#777; font-size:12px; margin:10px 0 22px; letter-spacing:2px}
+  input{
+    width:100%; padding:15px; border-radius:14px; border:1px solid #444;
+    background:#111; color:white; outline:none; text-align:center; font-size:16px; letter-spacing:1px;
+  }
+  input:focus{border-color:#a100ff; box-shadow:0 0 18px rgba(161,0,255,0.6)}
+  .titres{animation: titret .4s}
+  @keyframes titret{0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)}}
+  button{
+    width:100%; margin-top:16px; padding:15px; border:none; border-radius:14px;
+    background: linear-gradient(90deg, #a100ff, #00e5ff);
+    color:white; font-weight:800; font-size:17px; cursor:pointer;
+    box-shadow:0 0 28px rgba(161,0,255,0.7);
+  }
+  button:active{transform:scale(0.97)}
+  .cikis{
+    background: linear-gradient(90deg, #ff0000, #ff4d4d, #ff0000) !important;
+    box-shadow: 0 0 30px rgba(255,0,0,0.8) !important;
+  }
+  #hata{color:#ff4d4d; margin-top:12px; font-size:13px; display:none}
+  #icerik{display:none; text-align:left}
+  #icerik h2{text-align:center; font-size:26px; margin:10px 0}
+  .rozet{text-align:center; background:linear-gradient(90deg,#ffd70033,#ffaa0033); border:1px solid #ffd70088; padding:10px; border-radius:20px; font-size:14px; font-weight:bold; margin:10px 0 16px; color:#ffe27a}
+  .kart{background:#151517; border:1px solid #333; padding:16px; border-radius:14px; margin-top:12px; display:flex; gap:12px; align-items:center; cursor:pointer; text-decoration:none; color:white; width:100%}
+  .kart:active{transform:scale(0.97); border-color:#a100ff}
+  .kart b{display:block; font-size:15px}
+  .kart small{color:#999}
+  .ikon{font-size:26px}
+</style>
+</head>
+<body>
+
+<canvas id="efekt"></canvas>
+
+<div class="box" id="kilitEkrani">
+  <h1>GH<span>Ø</span>ST</h1>
+  <div class="kucuk">KEY İLE GİRİŞ • OBSIDIAN</div>
+  <input type="text" id="keyInput" placeholder="KEY'İNİ GİR">
+  <button onclick="kontrolEt()">GİRİŞ YAP</button>
+  <div id="hata">Key yanlış kanka, tekrar dene!</div>
+  <div style="margin-top:18px; font-size:11px; color:#555">© 2026 GHØST</div>
+</div>
+
+<div class="box" id="icerik">
+  <h1 style="font-size:38px">GH<span>Ø</span>ST</h1>
+  <h2>Hoş Geldin</h2>
+  <div class="rozet">👑 PREMIUM ÜYE</div>
+
+  <div class="kart" onclick="tgAc()">
+    <span class="ikon">✈️</span>
+    <div><b>Telegram Kanalım</b><small>Kanala katılmak için tıkla</small></div>
+    <span style="margin-left:auto; color:#00e5ff">➜</span>
+  </div>
+
+  <button class="cikis" onclick="location.reload()">ÇIKIŞ YAP</button>
+</div>
+
+<script>
+function tgAc(){
+  window.open("https://t.me/ghostpbgHack0", "_blank");
+}
+
+var canvas = document.getElementById("efekt");
+var ctx = canvas.getContext("2d");
+function boyut(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+boyut(); window.onresize = boyut;
+var parcalar = [];
+for(var i=0;i<70;i++){ parcalar.push({x:Math.random()*window.innerWidth, y:Math.random()*window.innerHeight, r:Math.random()*2+0.5, h:Math.random()*0.8+0.2, renk: Math.random()>0.5 ? "#a100ff" : "#00e5ff"}) }
+var meteorlar = [];
+function meteorOlustur(){
+  meteorlar.push({x:Math.random()*window.innerWidth, y:-20, vx:-(Math.random()*6+4), vy:Math.random()*5+4});
+  if(meteorlar.length>6) meteorlar.shift();
+}
+setInterval(meteorOlustur, 900);
+function ciz(){
+  ctx.clearRect(0,0,canvas.width, canvas.height);
+  for(var p of parcalar){
+    p.y -= p.h;
+    if(p.y < -10){ p.y = canvas.height+10; p.x = Math.random()*canvas.width }
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+    ctx.fillStyle = p.renk; ctx.shadowBlur = 10; ctx.shadowColor = p.renk; ctx.fill();
+  }
+  for(var m of meteorlar){
+    m.x += m.vx; m.y += m.vy;
+    var grad = ctx.createLinearGradient(m.x, m.y, m.x - m.vx*10, m.y - m.vy*10);
+    grad.addColorStop(0, "rgba(255,255,255,1)");
+    grad.addColorStop(0.2, "rgba(180,0,255,0.9)");
+    grad.addColorStop(1, "rgba(0,200,255,0)");
+    ctx.strokeStyle = grad; ctx.lineWidth = 2.5; ctx.beginPath();
+    ctx.moveTo(m.x, m.y); ctx.lineTo(m.x - m.vx*10, m.y - m.vy*10); ctx.stroke();
+    ctx.beginPath(); ctx.arc(m.x, m.y, 2.5, 0, Math.PI*2); ctx.fillStyle = "#fff"; ctx.shadowBlur = 15; ctx.shadowColor = "#fff"; ctx.fill();
+  }
+  requestAnimationFrame(ciz);
+}
+ciz();
+
+function kontrolEt(){
+  var dogruKey = "GHØSTQQ_01234QQ";
+  var girilen = document.getElementById("keyInput").value.trim();
+  var kutu = document.getElementById("keyInput");
+  if(girilen === dogruKey){
+    document.getElementById("kilitEkrani").style.display = "none";
+    document.getElementById("icerik").style.display = "block";
+  } else {
+    document.getElementById("hata").style.display = "block";
+    kutu.classList.remove("titres"); void kutu.offsetWidth; kutu.classList.add("titres");
+    kutu.style.borderColor = "#ff4d4d";
+  }
+}
+document.getElementById("keyInput").addEventListener("keyup", function(e){ if(e.key==="Enter") kontrolEt(); });
+</script>
+
+</body>
+</html>
