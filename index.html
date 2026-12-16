@@ -54,7 +54,7 @@
 
 <div class="box" id="kilitEkrani">
   <h1>GH<span>Ø</span>ST</h1>
-  <div class="kucuk">KEY İLE GİRİŞ • OBSIDIAN</div>
+  <div class="kucuk">KEY İLE GİRİŞ</div>
   <input type="text" id="keyInput" placeholder="KEY'İNİ GİR">
   <button onclick="kontrolEt()">GİRİŞ YAP</button>
   <div id="hata">Key yanlış tekrar dene!</div>
@@ -66,20 +66,22 @@
   <h2>Hoş Geldin</h2>
   <div class="rozet">👑 PREMIUM ÜYE</div>
 
-  <div class="kart" onclick="tgAc()">
+  <a class="kart" href="https://t.me/ghostpbgHack0" target="_blank">
     <span class="ikon">✈️</span>
     <div><b>Telegram Kanalım</b><small>Kanala katılmak için tıkla</small></div>
     <span style="margin-left:auto; color:#00e5ff">➜</span>
-  </div>
+  </a>
+
+  <a class="kart" href="https://t.me/Ghostx_xx0" target="_blank">
+    <span class="ikon">💬</span>
+    <div><b>DM'den Yaz</b><small>BANA ULAŞMAK İÇİN YAZ</small></div>
+    <span style="margin-left:auto; color:#00e5ff">➜</span>
+  </a>
 
   <button class="cikis" onclick="location.reload()">ÇIKIŞ YAP</button>
 </div>
 
 <script>
-function tgAc(){
-  window.open("https://t.me/ghostpbgHack0", "_blank");
-}
-
 var canvas = document.getElementById("efekt");
 var ctx = canvas.getContext("2d");
 function boyut(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
@@ -103,8 +105,8 @@ function ciz(){
   for(var m of meteorlar){
     m.x += m.vx; m.y += m.vy;
     var grad = ctx.createLinearGradient(m.x, m.y, m.x - m.vx*10, m.y - m.vy*10);
-    grad.addColorStop(0, "rgba(255,255,255,1)");
-    grad.addColorStop(0.2, "rgba(180,0,255,0.9)");
+    grad.addColorStop(0, "#0300d9");
+    grad.addColorStop(0.2, "#ff0000");
     grad.addColorStop(1, "rgba(0,200,255,0)");
     ctx.strokeStyle = grad; ctx.lineWidth = 2.5; ctx.beginPath();
     ctx.moveTo(m.x, m.y); ctx.lineTo(m.x - m.vx*10, m.y - m.vy*10); ctx.stroke();
@@ -124,11 +126,11 @@ function kontrolEt(){
   } else {
     document.getElementById("hata").style.display = "block";
     kutu.classList.remove("titres"); void kutu.offsetWidth; kutu.classList.add("titres");
-    kutu.style.borderColor = "#ff4d4d";
+    kutu.style.borderColor = "#e50000";
   }
 }
 document.getElementById("keyInput").addEventListener("keyup", function(e){ if(e.key==="Enter") kontrolEt(); });
 </script>
 
 </body>
-</html>
+</html> 
